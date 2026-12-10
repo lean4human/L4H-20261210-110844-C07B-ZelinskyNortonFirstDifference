@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-based p_1=2 is at Lean index 0. The first allowed starting prime p_2=3 is at index 1.",
+      "clause": "prime-index",
+      "conclusion": "Each consecutive prime contributes its corresponding real factor p/(p−1) to the product.",
+      "definitions": "The r-th prime P_r is represented by Nat.nth Nat.Prime (r−1) using zero-based indexing.",
+      "dependencies": "Mathlib supplies Nat.nth, Nat.Prime and the interval Finset.Ico used to enumerate consecutive factors.",
+      "hypotheses": "The source starts at n ≥ 2 and k ≥ 1, so subtracting one from each ordinal gives the exact Lean index.",
+      "nonvacuity": "Every relevant index gives a prime because the sequence of primes is infinite.",
+      "quantifiers": "The positive ordinal r ranges from n through n+k−1 when computing each threshold product.",
+      "scope_and_credit": "Zelinsky introduces the increasing sequence of primes immediately before crediting Norton with the length in (80).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admissible n is 2. Its difference compares lengths beginning at the second and third primes.",
+      "clause": "starting-domain",
+      "conclusion": "The Lean binder ∃ n ≥ 2 makes both arguments of the lengths valid in the source definition.",
+      "definitions": "On integer indices, n > 1 is equivalent to the natural-index guard n ≥ 2. The successor n+1 remains in the domain.",
+      "dependencies": "Equation (80) specifies n > 1 and Proposition 2 gives positivity on the corresponding n ≥ 2 domain.",
+      "hypotheses": "The witness is constrained by the start bound alone. The question imposes neither an upper bound on n nor the existence of an odd perfect number.",
+      "nonvacuity": "There are infinitely many admissible indices because every natural n at least two is allowed.",
+      "quantifiers": "The length is defined on every integer n > 1. Each positive m in Question 5 may have a separate witness n.",
+      "scope_and_credit": "The frozen domain comes from Zelinsky’s source. The fixed TrureTuring refutation permits the larger index set n ≥ 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the predecessor is the empty product one. The Lean condition 1 ≤ k excludes a length of zero.",
+      "clause": "first-crossing",
+      "conclusion": "At the first crossing the current product exceeds two and the predecessor is strictly below two, as in (80). Conversely the two comparisons determine the first crossing because products increase.",
+      "definitions": "The natural infimum is a least element of the nonempty crossing set. Ico (n−1) (n−1+k) contains exactly the k corresponding zero-based indices.",
+      "dependencies": "The audit uses equation (80), prime parity, real arithmetic on the factors and the natural minimum of a nonempty set.",
+      "hypotheses": "For n ≥ 2 each prime is odd and each factor exceeds one. Clearing the positive denominators in a product equal to two would equate an odd product to an even number.",
+      "nonvacuity": "Each fixed prime tail product is unbounded by divergence of the prime Euler product, so a qualifying k exists as in equation (80).",
+      "quantifiers": "For every allowed n, minimize over the positive integers k whose consecutive-prime product strictly exceeds two.",
+      "scope_and_credit": "The length is Norton’s definition as cited by Zelinsky, with threshold two and with consecutive primes chosen in increasing order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the starting prime is 3. At the excluded n=1 the one-factor product is exactly two.",
+      "clause": "odd-prime-consequence",
+      "conclusion": "The bound and prime enumeration capture the parity consequence of the frozen text and ensure no finite product equals two on this domain.",
+      "definitions": "The sole even prime is p_1=2. The allowed starts begin at zero-based index one in the Lean enumeration.",
+      "dependencies": "The parity consequence uses the ordered prime enumeration and the uniqueness of the even prime two.",
+      "hypotheses": "Oddness follows from the stated lower bound and the indexing of primes. It adds no independent hypothesis to the Lean witness.",
+      "nonvacuity": "The admissible starts contain 3 and all later primes, giving arbitrarily large odd starting primes.",
+      "quantifiers": "For every allowed n ≥ 2 the starting prime and all primes that follow it in the product are odd.",
+      "scope_and_credit": "The frozen assumption paragraph explains a consequence of the n > 1 restriction in the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tested values include m=1 and exclude m=0. The witness domain includes n=2 and excludes n=1. One omitted positive value suffices to refute coverage.",
+      "clause": "positive-value-coverage",
+      "conclusion": "The frozen target is the affirmative coverage assertion from Question 5, that all positive first-difference values occur.",
+      "definitions": "The target uses consecutive Norton lengths in the order next minus current and equates this difference to the same m.",
+      "dependencies": "Equation (80) defines the length and Proposition 2 ensures positive differences. Proposition 3 gives finiteness of small differences and leaves coverage open.",
+      "hypotheses": "Zelinsky’s Proposition 2 gives a(n+1) ≥ a(n)+1, so natural subtraction agrees with the ordinary positive integer difference.",
+      "nonvacuity": "There are infinitely many positive test values and allowed starting indices. Positivity ensures that the image lies in the positive integers, without settling coverage.",
+      "quantifiers": "For every natural m with 0 < m there must be a natural witness n ≥ 2, with the witness allowed to depend on m.",
+      "scope_and_credit": "Joshua Zelinsky posed Question 5 in 2021. Nearby second-difference questions are separately numbered. The fixed TrureTuring contributors receive credit for the formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b47553b1243838e97567c436921ab04d054373bc2f7a8f7cb713c00487e2da5b",
+  "repository": "lean4human/L4H-20261210-110844-C07B-ZelinskyNortonFirstDifference",
+  "reviewer_operation": "site-review-ehXOKv5nL4UJsC79hWExrwv3WwycxRSzmIQKfyepzfE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 45, Section 5, Question 5 asks a single first-difference coverage question. The frozen statement retains the nth-prime indexing and the n > 1 domain of equation (80). For these indices every factor exceeds one and an odd numerator precludes a product equal to two, so first strict crossing recovers both strict inequalities in (80). Proposition 2 makes the differences positive, and natural subtraction preserves their values. Lean asks for a possibly different n ≥ 2 for each positive m and fixes the affirmative direction. The four neighboring numbered items concern the second difference.",
+  "source_digest": "d1a3b6ba73249e11812f51527712207b27f531ea31b64223bbdcdb7081ff8fb0",
+  "target_id": "proposition"
+}

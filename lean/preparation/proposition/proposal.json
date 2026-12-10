@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_r$ be the $r$-th prime.",
+      "id": "prime-index",
+      "lean_fragment": "(Nat.nth Nat.Prime i : ℝ) / ((Nat.nth Nat.Prime i : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$",
+      "id": "starting-domain",
+      "lean_fragment": "∃ n ≥ 2,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ be the least positive integer $k$ such that\n\n$$\n\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2.\n$$",
+      "id": "first-crossing",
+      "lean_fragment": "noncomputable def zelinskyNortonLength (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ (2 : ℝ) <\n    ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k),\n      (Nat.nth Nat.Prime i : ℝ) / ((Nat.nth Nat.Prime i : ℝ) - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first prime is $p_1=2$. The prime at the starting index is therefore odd for every $n\\ge 2$.",
+      "id": "odd-prime-consequence",
+      "lean_fragment": "(Nat.nth Nat.Prime i : ℝ) / ((Nat.nth Nat.Prime i : ℝ) - 1)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n ≥ 2,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $a(n+1)-a(n)$ take every positive integer value as $n$ ranges over the integers $n\\ge 2$?",
+      "id": "positive-value-coverage",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m → ∃ n ≥ 2,\n    zelinskyNortonLength (n + 1) - zelinskyNortonLength n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2d3f174ca6e0c629e3d27ccccbee45fc41cf866",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the least positive crossing length and the affirmative assertion that its first differences cover every positive integer.",
+      "credit": "Norton defined the length cited on page 35. Joshua Zelinsky posed Question 5 in 2021. The cited TrureTuring contributors provided the formal refutation.",
+      "motivation": "Moving the starting prime changes the number of consecutive factors it takes for their product to exceed two. The question asks which increments occur.",
+      "statement": "Let $p_r$ be the $r$-th prime. For each integer $n\\ge 2$, let $a(n)$ be the least positive integer $k$ such that\n\n$$\n\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2.\n$$\n\nDoes $a(n+1)-a(n)$ take every positive integer value as $n$ ranges over the integers $n\\ge 2$?",
+      "title": "Zelinsky’s Question 5 on the range of Norton’s first differences"
+    },
+    "zh": {
+      "contribution": "冻结目标用 Lean 表述严格超过阈值的最短正长度，以及其一阶差分取遍所有正整数的肯定命题。",
+      "credit": "诺顿给出论文第 35 页所引的长度定义。约书亚·泽林斯基在 2021 年提出第 5 问。所引 TrureTuring 声明给出形式化否证。",
+      "motivation": "起始素数后移一位会改变超过同一乘积阈值所需的长度。本题问每个正整数是否都能作为这种增量出现。",
+      "statement": "设 $p_r$ 为第 $r$ 个素数。对每个整数 $n\\ge 2$，令 $a(n)$ 为使下式成立的最小正整数 $k$。\n\n$$\n\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2.\n$$\n\n当 $n$ 遍历所有满足 $n\\ge 2$ 的整数时，$a(n+1)-a(n)$ 能否取遍所有正整数？",
+      "title": "泽林斯基第 5 问（诺顿长度一阶差分的值域）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110844-C07B-ZelinskyNortonFirstDifference",
+  "review_scope": {
+    "boundary_cases": "The least tested value is m=1 and the least allowed n is 2. The predecessor product at length one is the empty product, equal to one.",
+    "correspondence": {
+      "conclusion": "For each positive m there is some n ≥ 2 with a(n+1)−a(n)=m. This affirmative answer is the proposition registered in Lean.",
+      "correspondence": "The half-open Lean interval corresponds to the inclusive one-based indices n through n+k−1. Proposition 2 makes natural subtraction exact on this domain.",
+      "definitions": "Equation (80) uses one-based consecutive prime ordinals and two strict inequalities around threshold two. On n ≥ 2 these characterize the least qualifying positive length.",
+      "hypotheses": "The source has n > 1, equivalently n ≥ 2. The product uses k ≥ 1 and starts at an odd prime, as forced by the index bound.",
+      "reviewer": "site-review-ehXOKv5nL4UJsC79hWExrwv3WwycxRSzmIQKfyepzfE",
+      "scope": "The target is exactly the first-difference Question 5. The four questions about the second difference on the same page are separately numbered.",
+      "source_statement": "Zelinsky, Integers 21 (2021), A76, Section 5, printed and PDF page 45, Question 5 after Proposition 3."
+    },
+    "dependencies": "Equation (80) and Proposition 2 supply the paper correspondence. Mathlib supplies the enumeration of primes, interval products and the natural infimum.",
+    "domains": "The variables m and n are natural numbers with guards 0 < m and 2 ≤ n. Products are taken in the reals, and lengths are positive naturals.",
+    "nonvacuity": "Every fixed tail of the prime Euler product is unbounded and gives a crossing length. Both the positive test values and the allowed indices are infinite.",
+    "preparer": "site-publication-f2d3f174ca6e0c629e3d27ccccbee45fc41cf866",
+    "reviewer": "site-review-ehXOKv5nL4UJsC79hWExrwv3WwycxRSzmIQKfyepzfE",
+    "source_sha256": "d1a3b6ba73249e11812f51527712207b27f531ea31b64223bbdcdb7081ff8fb0",
+    "target_digest": "ba965a575b0cb3a19c368c6a98b97ed0a06b591f1b48c8c7b4e9727a7bb84ff1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "§5, p. 45, Question 5 in the list following Proposition 3. Norton’s length is defined in equation (80) on p. 35.",
+    "path": "README.md",
+    "prior_credit": "The paper credits Norton with defining the length. Zelinsky posed the question in §5, and the cited TrureTuring declaration formally refutes the claim that every positive integer occurs.",
+    "revision": "f2d3f174ca6e0c629e3d27ccccbee45fc41cf866",
+    "sha256": "d1a3b6ba73249e11812f51527712207b27f531ea31b64223bbdcdb7081ff8fb0"
+  },
+  "source_digest": "d1a3b6ba73249e11812f51527712207b27f531ea31b64223bbdcdb7081ff8fb0",
+  "sources": {
+    "README.md": {
+      "sha256": "d1a3b6ba73249e11812f51527712207b27f531ea31b64223bbdcdb7081ff8fb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The least positive length whose product of the terms p/(p−1) for consecutive primes exceeds two. -/\nnoncomputable def zelinskyNortonLength (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ (2 : ℝ) <\n    ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k),\n      (Nat.nth Nat.Prime i : ℝ) / ((Nat.nth Nat.Prime i : ℝ) - 1)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n ≥ 2,\n    zelinskyNortonLength (n + 1) - zelinskyNortonLength n = m\n",
+    "state": "preparing",
+    "target_digest": "ba965a575b0cb3a19c368c6a98b97ed0a06b591f1b48c8c7b4e9727a7bb84ff1"
+  },
+  "target_id": "proposition"
+}
