@@ -24,6 +24,30 @@
           "value": "该问题考察起始素数移至下一个素数时，超过同一素数乘积阈值所需的长度会增加哪些数值。"
         }
       },
+      "review": {
+        "boundary_cases": "The least tested value is m=1 and the least allowed n is 2. The predecessor product at length one is the empty product, equal to one.",
+        "correspondence": {
+          "conclusion": "For each positive m there is some n ≥ 2 with a(n+1)−a(n)=m. This affirmative answer is the proposition registered in Lean.",
+          "correspondence": "The half-open Lean interval corresponds to the inclusive one-based indices n through n+k−1. Proposition 2 makes natural subtraction exact on this domain.",
+          "definitions": "Equation (80) uses one-based consecutive prime ordinals and two strict inequalities around threshold two. On n ≥ 2 these characterize the least qualifying positive length.",
+          "hypotheses": "The source has n > 1, equivalently n ≥ 2. The product uses k ≥ 1 and starts at an odd prime, as forced by the index bound.",
+          "reviewer": "site-review-ehXOKv5nL4UJsC79hWExrwv3WwycxRSzmIQKfyepzfE",
+          "scope": "The target is exactly the first-difference Question 5. The four questions about the second difference on the same page are separately numbered.",
+          "source_statement": "Zelinsky, Integers 21 (2021), A76, Section 5, printed and PDF page 45, Question 5 after Proposition 3."
+        },
+        "dependencies": "Equation (80) and Proposition 2 supply the paper correspondence. Mathlib supplies the enumeration of primes, interval products and the natural infimum.",
+        "domains": "The variables m and n are natural numbers with guards 0 < m and 2 ≤ n. Products are taken in the reals, and lengths are positive naturals.",
+        "evidence": {
+          "audit_sha256": "0c07d6c32f4afd9383f964f3c68180f0d722802e6b27116495cf3b102f4ffded",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b47553b1243838e97567c436921ab04d054373bc2f7a8f7cb713c00487e2da5b"
+        },
+        "nonvacuity": "Every fixed tail of the prime Euler product is unbounded and gives a crossing length. Both the positive test values and the allowed indices are infinite.",
+        "preparer": "site-publication-f2d3f174ca6e0c629e3d27ccccbee45fc41cf866",
+        "reviewer": "site-review-ehXOKv5nL4UJsC79hWExrwv3WwycxRSzmIQKfyepzfE",
+        "source_sha256": "d1a3b6ba73249e11812f51527712207b27f531ea31b64223bbdcdb7081ff8fb0",
+        "target_digest": "ba965a575b0cb3a19c368c6a98b97ed0a06b591f1b48c8c7b4e9727a7bb84ff1"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "f2d3f174ca6e0c629e3d27ccccbee45fc41cf866",
         "sha256": "d1a3b6ba73249e11812f51527712207b27f531ea31b64223bbdcdb7081ff8fb0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba965a575b0cb3a19c368c6a98b97ed0a06b591f1b48c8c7b4e9727a7bb84ff1"
     }
   }
